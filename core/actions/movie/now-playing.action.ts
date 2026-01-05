@@ -1,0 +1,18 @@
+import { movieApi } from "@/core/api/movie-api";
+import { MovieDBResponse } from "@/infractructure/interfaces/moviedb-response";
+import { MoviewMapper } from "@/infractructure/mappers/movie.mapper";
+
+export const nowPlayingAction = async () => {
+  try {
+    const { data } = await movieApi.get<MovieDBResponse>("/now_playing");
+    console.log(JSON.stringify(data, null, 2));
+
+    const movies = data.results.map(MoviewMapper.fromTheMovieDBToMovie);
+    console.log(movies);
+
+    return movies;
+  } catch (error) {
+    console.log(error);
+    throw "cannot load now playing movies";
+  }
+};
