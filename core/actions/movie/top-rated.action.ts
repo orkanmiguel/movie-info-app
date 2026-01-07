@@ -15,10 +15,10 @@ export const topRatedMovieAction = async ({
     const { data } = await movieApi.get<MovieDBResponse>("/top_rated", {
       params: { page: page },
     });
-    console.log(JSON.stringify(data, null, 2));
+    /*     console.log(JSON.stringify(data, null, 2)); */
 
     const movies = data.results.map(MoviewMapper.fromTheMovieDBToMovie);
-    console.log(movies);
+    /*     console.log(movies); */
 
     return movies;
   } catch (error) {

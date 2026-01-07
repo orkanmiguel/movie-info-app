@@ -5,10 +5,10 @@ import { MoviewMapper } from "@/infractructure/mappers/movie.mapper";
 export const nowPlayingAction = async () => {
   try {
     const { data } = await movieApi.get<MovieDBResponse>("/now_playing");
-    console.log(JSON.stringify(data, null, 2));
+    /* console.log(JSON.stringify(data, null, 2)); */
 
     const movies = data.results.map(MoviewMapper.fromTheMovieDBToMovie);
-    console.log(movies);
+    /* console.log(movies); */
 
     return movies;
   } catch (error) {
